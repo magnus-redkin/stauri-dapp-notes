@@ -13,7 +13,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 VERSION="$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")"
-REPO="stauri-dapps"
+REPO="stauri-dapp-notes"
 WASM_NAME="notes.wasm"
 UI_NAME="notes-ui.tar.gz"
 NIM_FLAGS=(
@@ -54,14 +54,14 @@ path = 'manifest.json'
 manifest = json.load(open(path, encoding='utf-8'))
 manifest['version'] = version
 manifest['wasm'][0]['url'] = (
-    f"https://github.com/magnus-redkin/stauri-dapps/releases/download/"
-    f"notes-v{version}/notes.wasm"
+    f"https://github.com/magnus-redkin/stauri-dapp-notes/releases/download/"
+    f"v{version}/notes.wasm"
 )
 manifest['wasm'][0]['hash'] = digest
 if ui_hash:
     manifest['stauri']['ui']['url'] = (
-        f"https://github.com/magnus-redkin/stauri-dapps/releases/download/"
-        f"notes-v{version}/notes-ui.tar.gz"
+        f"https://github.com/magnus-redkin/stauri-dapp-notes/releases/download/"
+        f"v{version}/notes-ui.tar.gz"
     )
     manifest['stauri']['ui']['hash'] = ui_hash
 json.dump(manifest, open(path, 'w', encoding='utf-8'), indent=2)

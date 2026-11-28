@@ -4,7 +4,7 @@
   "description": "Notes dApp for Stauri: a notebook kept in the user's own log, written in Nim.",
   "wasm": [
     {
-      "url": "https://github.com/magnus-redkin/stauri-dapps/releases/download/notes-v0.1.0/notes.wasm",
+      "url": "https://github.com/magnus-redkin/stauri-dapp-notes/releases/download/v0.1.0/notes.wasm",
       "hash": "c00521a3cdaf38cb2e946721971cc47976adbdc543e2fa6bbe47fef10db28788"
     }
   ],
@@ -27,7 +27,7 @@
       "note_remove"
     ],
     "ui": {
-      "url": "https://github.com/magnus-redkin/stauri-dapps/releases/download/notes-v0.1.0/notes-ui.tar.gz",
+      "url": "https://github.com/magnus-redkin/stauri-dapp-notes/releases/download/v0.1.0/notes-ui.tar.gz",
       "hash": "0b3eea25d62f0b17a5331a8828997e22274d6b6e90d30357471ad8b68f56ccc8"
     }
   }
