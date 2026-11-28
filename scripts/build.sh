@@ -55,13 +55,13 @@ manifest = json.load(open(path, encoding='utf-8'))
 manifest['version'] = version
 manifest['wasm'][0]['url'] = (
     f"https://github.com/magnus-redkin/stauri-dapps/releases/download/"
-    f"v{version}/notes.wasm"
+    f"notes-v{version}/notes.wasm"
 )
 manifest['wasm'][0]['hash'] = digest
 if ui_hash:
     manifest['stauri']['ui']['url'] = (
         f"https://github.com/magnus-redkin/stauri-dapps/releases/download/"
-        f"v{version}/notes-ui.tar.gz"
+        f"notes-v{version}/notes-ui.tar.gz"
     )
     manifest['stauri']['ui']['hash'] = ui_hash
 json.dump(manifest, open(path, 'w', encoding='utf-8'), indent=2)

@@ -75,7 +75,7 @@ Open **dApps**, paste the manifest URL of a release into the address field and
 press Enter:
 
 ```
-https://github.com/magnus-redkin/stauri-dapps/releases/download/v0.1.0/notes-manifest.json
+https://github.com/magnus-redkin/stauri-dapps/releases/download/notes-v0.1.0/notes-manifest.json
 ```
 
 Stauri checks the SHA-256 of the module and of the UI bundle, then runs the
