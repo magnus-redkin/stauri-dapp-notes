@@ -1,33 +1,36 @@
-:root {
-  --bg: #f7f7f8;
-  --panel: #ffffff;
-  --text: #16181d;
-  --muted: #6b7280;
-  --line: #e4e4e7;
-  --accent: #3b5bdb;
-  --accent-text: #ffffff;
-  --danger: #c92a2a;
-  color-scheme: light dark;
-}
+/*
+ * The plugin's own styles, in Stauri's tokens.
+ *
+ * The names are the host's: `theme.js` receives their values from Stauri and
+ * writes them onto `:root`, so the palette here is only a fallback for the
+ * moment before the message arrives (and for the dev host, which sends none).
+ * The fallback is the dark theme, Stauri's default — a plugin is never
+ * unstyled, and never flashes white in a dark app.
+ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16181d;
-    --panel: #1e2128;
-    --text: #e8e8ea;
-    --muted: #9aa0aa;
-    --line: #2c3038;
-    --accent: #5c7cfa;
-    --danger: #ff8787;
-  }
+:root {
+  --background: #222336;
+  --foreground: #e6e8f2;
+  --card: #2a2c3f;
+  --card-foreground: #e6e8f2;
+  --secondary: #333446;
+  --secondary-foreground: #e6e8f2;
+  --muted: #333446;
+  --muted-foreground: #9fa4b8;
+  --primary: #64c4ff;
+  --primary-foreground: #0f1a2b;
+  --destructive: #f87171;
+  --border: #434454;
+  --input: #434454;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--background);
+  color: var(--foreground);
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -42,67 +45,113 @@ main { max-width: 760px; margin: 0 auto; padding: 16px; }
 
 .bar h1 { flex: 1; margin: 0; font-size: 20px; font-weight: 600; }
 
-button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); }
+.status {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.status.error { color: var(--destructive); }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+}
 
 .primary {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--primary);
+  color: var(--primary-foreground);
   border-color: transparent;
-  padding: 8px 14px;
+  padding: 6px 12px;
+  font-weight: 600;
 }
 
 .primary:disabled { opacity: 0.6; cursor: default; }
 
-.ghost { background: transparent; color: var(--text); padding: 8px 12px; }
+.ghost { padding: 6px 10px; }
 
-.search input, .editor input, .editor textarea {
-  width: 100%;
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font: inherit;
-}
+.ghost:hover { background: var(--secondary); }
+
+.danger { padding: 6px 10px; color: var(--destructive); border-color: transparent; }
+
+.danger:hover { background: var(--secondary); }
 
 .search { margin-bottom: 14px; }
 
+.search input, .card .title, .card .body {
+  width: 100%;
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+.search input:focus, .card .title:focus, .card .body:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+}
+
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 
-.list li { display: flex; gap: 8px; align-items: stretch; }
+.card {
+  display: flex;
+  gap: 4px;
+  align-items: stretch;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.card.open { display: grid; gap: 8px; padding: 10px; }
+
+.card.open .title { font-size: 17px; font-weight: 600; border-color: transparent; }
+
+.card.open .body { min-height: 240px; resize: vertical; border-color: transparent; }
+
+.card.open .title:focus, .card.open .body:focus { outline-offset: 0; }
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-actions .hint { flex: 1; }
 
 .note {
   flex: 1;
   display: grid;
-  gap: 4px;
+  gap: 2px;
   text-align: left;
-  background: var(--panel);
-  color: var(--text);
-  padding: 12px 14px;
+  background: transparent;
+  border-color: transparent;
+  padding: 8px 10px;
 }
+
+.note:hover { background: var(--secondary); }
 
 .note-title { font-weight: 600; }
 
-.note-body { color: var(--muted); }
+.note-body { color: var(--muted-foreground); }
 
-.note-time { color: var(--muted); font-size: 12px; }
+.note-time { color: var(--muted-foreground); font-size: 12px; }
 
 .remove {
-  background: transparent;
-  color: var(--muted);
-  padding: 0 12px;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  padding: 0 10px;
 }
 
-.remove:hover { color: var(--danger); }
+.remove:hover { color: var(--destructive); }
 
-.editor { display: grid; gap: 10px; }
+.muted { color: var(--muted-foreground); }
 
-.editor .title { font-size: 18px; font-weight: 600; }
+.error { color: var(--destructive); }
 
-.editor .body { min-height: 320px; resize: vertical; }
-
-.muted { color: var(--muted); }
-
-.error { color: var(--danger); }
-
-.hint { color: var(--muted); font-size: 12px; margin: 0; }
+.hint { color: var(--muted-foreground); font-size: 12px; margin: 0; }
