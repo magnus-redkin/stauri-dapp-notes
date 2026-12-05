@@ -33,6 +33,10 @@ struct Note {
     body: String,
     updated_at: u64,
     deleted: bool,
+    #[serde(default)]
+    tags: Vec<String>,
+    #[serde(default)]
+    color: String,
 }
 
 #[derive(Default)]
@@ -66,6 +70,10 @@ host_fn!(notes_put(user_data: Shared; input: String) -> String {
         title: String,
         #[serde(default)]
         body: String,
+        #[serde(default)]
+        tags: Vec<String>,
+        #[serde(default)]
+        color: String,
     }
     let put: Put = serde_json::from_str(&input).map_err(|e| Error::msg(format!("put: {e}")))?;
     let store = user_data.get()?.lock().unwrap().clone();
@@ -82,6 +90,8 @@ host_fn!(notes_put(user_data: Shared; input: String) -> String {
         body: put.body,
         updated_at: now_ms(),
         deleted: false,
+        tags: put.tags,
+        color: put.color,
     };
     match log.notes.iter_mut().find(|n| n.id == id) {
         Some(existing) => *existing = note.clone(),
@@ -109,6 +119,46 @@ host_fn!(notes_remove(user_data: Shared; input: String) -> String {
     serde_json::to_string(&note).map_err(Error::from)
 });
 
+host_fn!(message_targets(user_data: Shared; input: String) -> String {
+    let _ = (user_data, input);
+    // No messenger here: two stand-ins exercise the picker and the send path.
+    Ok(serde_json::json!({
+        "contacts": [{ "id": "0xdev-contact", "name": "Dev contact" }],
+        "channels": [{
+            "id": "0xdev-channel",
+            "name": "dev-channel",
+            "community": "0xdev-community",
+        }],
+    })
+    .to_string())
+});
+
+host_fn!(message_send(user_data: Shared; input: String) -> String {
+    let _ = user_data;
+    #[derive(Deserialize)]
+    struct Send {
+        #[serde(default, rename = "chatId")]
+        chat_id: String,
+        #[serde(default, rename = "communityId")]
+        community_id: String,
+        #[serde(default)]
+        text: String,
+    }
+    let send: Send =
+        serde_json::from_str(&input).map_err(|e| Error::msg(format!("send: {e}")))?;
+    if send.chat_id.trim().is_empty() {
+        return Err(Error::msg("message_send: chatId is required"));
+    }
+    if send.text.trim().is_empty() {
+        return Err(Error::msg("message_send: text is required"));
+    }
+    println!(
+        "[message_send] -> {} ({})\n{}",
+        send.chat_id, send.community_id, send.text
+    );
+    Ok(serde_json::json!({ "ok": true }).to_string())
+});
+
 fn build_plugin(wasm: &Path) -> Result<Plugin, Error> {
     let store: Shared = Arc::new(Mutex::new(Log::default()));
     let manifest = Manifest::new([Wasm::file(wasm)]).with_memory_max(256);
@@ -133,8 +183,22 @@ fn build_plugin(wasm: &Path) -> Result<Plugin, Error> {
             "notes_remove",
             [ValType::I64],
             [ValType::I64],
-            UserData::new(store),
+            UserData::new(store.clone()),
             notes_remove,
+        )
+        .with_function(
+            "message_targets",
+            [ValType::I64],
+            [ValType::I64],
+            UserData::new(store.clone()),
+            message_targets,
+        )
+        .with_function(
+            "message_send",
+            [ValType::I64],
+            [ValType::I64],
+            UserData::new(store),
+            message_send,
         )
         .build()
 }

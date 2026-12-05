@@ -1,14 +1,16 @@
 ## Notes — the reference dApp for Stauri, written in Nim.
 ##
 ## The plugin owns no storage: the notes log belongs to the user and lives in the
-## host, which the user grants with the `notes` and `notes.write` permissions.
-## What the plugin adds is the shape of a notebook: a list that can be searched,
-## an editor that saves, and removal.
+## host, which the user grants with the `notes`, `notes.write` and `messages`
+## permissions. What the plugin adds is the shape of a notebook: a list that can
+## be searched, an editor that saves, removal, and sending a note to a chat.
 ##
 ## Exports (called by the sandbox bridge, no arguments):
-##   note_list   {"query": "…"}        -> [note, …]
-##   note_put    {"id","title","body"} -> record
-##   note_remove {"id"}                -> record
+##   note_list       {"query": "…"}        -> [note, …]
+##   note_put        {"id","title","body","tags","color"} -> record
+##   note_remove     {"id"}                -> record
+##   message_targets {}                    -> {contacts, channels}
+##   message_send    {"chatId","communityId","text"} -> {"ok": true}
 ##
 ## The Extism ABI is handwritten in pdk.h/pdk.c: Nim's C backend cannot attach an
 ## import module to a declaration, so the attributes live on the C side. There are
@@ -36,6 +38,8 @@ proc extism_error_set(off: uint64) {.importc, nodecl, header: "pdk.h".}
 proc host_notes_list(off: uint64): uint64 {.importc: "stauri_notes_list", nodecl, header: "pdk.h".}
 proc host_notes_put(off: uint64): uint64 {.importc: "stauri_notes_put", nodecl, header: "pdk.h".}
 proc host_notes_remove(off: uint64): uint64 {.importc: "stauri_notes_remove", nodecl, header: "pdk.h".}
+proc host_message_targets(off: uint64): uint64 {.importc: "stauri_message_targets", nodecl, header: "pdk.h".}
+proc host_message_send(off: uint64): uint64 {.importc: "stauri_message_send", nodecl, header: "pdk.h".}
 
 # --- ABI plumbing ----------------------------------------------------------
 
@@ -122,3 +126,15 @@ proc note_remove() {.exportc: "note_remove", cdecl.} =
     fail("note_remove: id is required")
     return
   output(callHost(host_notes_remove, payload))
+
+## The contacts and channels a note can be sent to. The host holds the lists;
+## the module only passes the request and the answer through.
+proc message_targets() {.exportc: "message_targets", cdecl.} =
+  output(callHost(host_message_targets, "{}"))
+
+proc message_send() {.exportc: "message_send", cdecl.} =
+  let payload = readInput()
+  if not isObject(payload):
+    fail("message_send: a JSON object is required")
+    return
+  output(callHost(host_message_send, payload))

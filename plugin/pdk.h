@@ -19,8 +19,10 @@ STAURI_IMPORT("extism:host/env", "error_set")     void     extism_error_set(uint
 
 /* Host functions of the Stauri sandbox. Each takes one Extism memory offset and
  * returns one; the length of both is read with extism_length. */
-STAURI_IMPORT("extism:host/user", "notes_list")   uint64_t stauri_notes_list(uint64_t off);
-STAURI_IMPORT("extism:host/user", "notes_put")    uint64_t stauri_notes_put(uint64_t off);
-STAURI_IMPORT("extism:host/user", "notes_remove") uint64_t stauri_notes_remove(uint64_t off);
+STAURI_IMPORT("extism:host/user", "notes_list")      uint64_t stauri_notes_list(uint64_t off);
+STAURI_IMPORT("extism:host/user", "notes_put")       uint64_t stauri_notes_put(uint64_t off);
+STAURI_IMPORT("extism:host/user", "notes_remove")    uint64_t stauri_notes_remove(uint64_t off);
+STAURI_IMPORT("extism:host/user", "message_targets") uint64_t stauri_message_targets(uint64_t off);
+STAURI_IMPORT("extism:host/user", "message_send")    uint64_t stauri_message_send(uint64_t off);
 
 #endif

@@ -1,11 +1,11 @@
 {
   "name": "notes",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Notes dApp for Stauri: a notebook kept in the user's own log, written in Nim.",
   "wasm": [
     {
-      "url": "https://github.com/magnus-redkin/stauri-dapp-notes/releases/download/v0.2.0/notes.wasm",
-      "hash": "c00521a3cdaf38cb2e946721971cc47976adbdc543e2fa6bbe47fef10db28788"
+      "url": "https://github.com/magnus-redkin/stauri-dapp-notes/releases/download/v0.3.0/notes.wasm",
+      "hash": "892b1cbc6be89c83d1438acd34b5dda313cc5601d3fe53ccadb2de03666421ee"
     }
   ],
   "memory": {
@@ -19,16 +19,19 @@
     "id": "notes",
     "permissions": [
       "notes",
-      "notes.write"
+      "notes.write",
+      "messages"
     ],
     "exports": [
       "note_list",
       "note_put",
-      "note_remove"
+      "note_remove",
+      "message_targets",
+      "message_send"
     ],
     "ui": {
-      "url": "https://github.com/magnus-redkin/stauri-dapp-notes/releases/download/v0.2.0/notes-ui.tar.gz",
-      "hash": "9c72a6228407d62237017ebf543bda537a945487fb99b5e79a57ef123974fd78"
+      "url": "https://github.com/magnus-redkin/stauri-dapp-notes/releases/download/v0.3.0/notes-ui.tar.gz",
+      "hash": "e5cae8fdbe63250d872fcd98f9a533ae0f195fcdb9f6123fa8379538bb460975"
     }
   }
 }

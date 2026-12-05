@@ -22,6 +22,7 @@ NIM_FLAGS=(
   --passC:"--target=wasm32-unknown-unknown -nostdlibinc -fno-builtin -I$ROOT/plugin/shim"
   --passL:"--target=wasm32-unknown-unknown -nostdlib -Wl,--no-entry -Wl,--export-memory"
   --passL:"-Wl,--export=note_list -Wl,--export=note_put -Wl,--export=note_remove"
+  --passL:"-Wl,--export=message_targets -Wl,--export=message_send"
 )
 
 echo "=== Notes dApp $VERSION ==="
