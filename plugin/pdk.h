@@ -24,5 +24,6 @@ STAURI_IMPORT("extism:host/user", "notes_put")       uint64_t stauri_notes_put(u
 STAURI_IMPORT("extism:host/user", "notes_remove")    uint64_t stauri_notes_remove(uint64_t off);
 STAURI_IMPORT("extism:host/user", "message_targets") uint64_t stauri_message_targets(uint64_t off);
 STAURI_IMPORT("extism:host/user", "message_send")    uint64_t stauri_message_send(uint64_t off);
+STAURI_IMPORT("extism:host/user", "note_export")     uint64_t stauri_note_export(uint64_t off);
 
 #endif

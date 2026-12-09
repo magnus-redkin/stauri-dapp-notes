@@ -40,6 +40,7 @@ proc host_notes_put(off: uint64): uint64 {.importc: "stauri_notes_put", nodecl, 
 proc host_notes_remove(off: uint64): uint64 {.importc: "stauri_notes_remove", nodecl, header: "pdk.h".}
 proc host_message_targets(off: uint64): uint64 {.importc: "stauri_message_targets", nodecl, header: "pdk.h".}
 proc host_message_send(off: uint64): uint64 {.importc: "stauri_message_send", nodecl, header: "pdk.h".}
+proc host_note_export(off: uint64): uint64 {.importc: "stauri_note_export", nodecl, header: "pdk.h".}
 
 # --- ABI plumbing ----------------------------------------------------------
 
@@ -138,3 +139,11 @@ proc message_send() {.exportc: "message_send", cdecl.} =
     fail("message_send: a JSON object is required")
     return
   output(callHost(host_message_send, payload))
+
+## Saves the composed export wherever the user picks in the system dialog.
+proc note_export() {.exportc: "note_export", cdecl.} =
+  let payload = readInput()
+  if not isObject(payload):
+    fail("note_export: a JSON object is required")
+    return
+  output(callHost(host_note_export, payload))

@@ -528,19 +528,25 @@
     return `${blocks.join('\n\n---\n\n')}\n`;
   }
 
-  function downloadExport() {
+  /**
+   * The system save dialog, not an anchor download: the user picks the place,
+   * and the host remembers the folder for the next export.
+   */
+  async function downloadExport() {
     const markdown = exportFormat === 'md';
-    const blob = new Blob([exportText()], {
-      type: markdown ? 'text/markdown' : 'text/plain',
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = markdown ? 'notes.md' : 'notes.txt';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    notice = `Saved ${markdown ? 'notes.md' : 'notes.txt'}`;
-    setTimeout(() => (notice = ''), 2000);
+    notice = '';
+    try {
+      const saved = await call('note_export', {
+        suggestedName: markdown ? 'notes.md' : 'notes.txt',
+        text: exportText(),
+      });
+      if (saved && saved.path) {
+        notice = `Saved to ${saved.path}`;
+        setTimeout(() => (notice = ''), 4000);
+      }
+    } catch (e) {
+      error = String(e.message ?? e);
+    }
   }
 
   async function copyExport() {

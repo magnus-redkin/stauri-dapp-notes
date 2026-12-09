@@ -159,6 +159,31 @@ host_fn!(message_send(user_data: Shared; input: String) -> String {
     Ok(serde_json::json!({ "ok": true }).to_string())
 });
 
+host_fn!(note_export(user_data: Shared; input: String) -> String {
+    let _ = user_data;
+    #[derive(Deserialize)]
+    struct Export {
+        #[serde(default, rename = "suggestedName")]
+        suggested_name: String,
+        #[serde(default)]
+        text: String,
+    }
+    let export: Export =
+        serde_json::from_str(&input).map_err(|e| Error::msg(format!("export: {e}")))?;
+    if export.text.trim().is_empty() {
+        return Err(Error::msg("note_export: text is required"));
+    }
+    // No system dialog here: the file lands in the temp directory.
+    let name = if export.suggested_name.trim().is_empty() {
+        "notes.md"
+    } else {
+        export.suggested_name.trim()
+    };
+    let path = std::env::temp_dir().join(name);
+    std::fs::write(&path, export.text).map_err(|e| Error::msg(format!("export: {e}")))?;
+    Ok(serde_json::json!({ "path": path.display().to_string() }).to_string())
+});
+
 fn build_plugin(wasm: &Path) -> Result<Plugin, Error> {
     let store: Shared = Arc::new(Mutex::new(Log::default()));
     let manifest = Manifest::new([Wasm::file(wasm)]).with_memory_max(256);
@@ -197,8 +222,15 @@ fn build_plugin(wasm: &Path) -> Result<Plugin, Error> {
             "message_send",
             [ValType::I64],
             [ValType::I64],
-            UserData::new(store),
+            UserData::new(store.clone()),
             message_send,
+        )
+        .with_function(
+            "note_export",
+            [ValType::I64],
+            [ValType::I64],
+            UserData::new(store),
+            note_export,
         )
         .build()
 }

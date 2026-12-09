@@ -23,6 +23,7 @@ NIM_FLAGS=(
   --passL:"--target=wasm32-unknown-unknown -nostdlib -Wl,--no-entry -Wl,--export-memory"
   --passL:"-Wl,--export=note_list -Wl,--export=note_put -Wl,--export=note_remove"
   --passL:"-Wl,--export=message_targets -Wl,--export=message_send"
+  --passL:"-Wl,--export=note_export"
 )
 
 echo "=== Notes dApp $VERSION ==="

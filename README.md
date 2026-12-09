@@ -27,6 +27,7 @@ shape of a notebook:
 | `note_remove`     | `{"id"}`                                     | the record      |
 | `message_targets` | `{}`                                         | contacts and channels |
 | `message_send`    | `{"chatId", "communityId", "text"}`          | `{"ok": true}`  |
+| `note_export`     | `{"suggestedName", "text"}`                  | `{"path": "…"}` (empty when cancelled) |
 
 `note_list` drops tombstones and matches the query against title and body,
 case-insensitively. Everything else is the host's: ids, the logical clock, the
@@ -50,10 +51,11 @@ devices (a personal chat → a pointer → a community channel).
   confirmation is the user's consent — the host checks the `messages` permission
   on every call and exposes no history to the plugin.
 * **Export.** All notes as one file — Markdown (`# Title` headings) or TXT —
-  separated by `---`. Organisation travels too, as one comment line after the
-  title: `<!-- stauri: tags=work, ideas; color=blue -->`.
-  A note containing a line of exactly `---` splits the export at that point;
-  nothing else does.
+  separated by `---`. The host opens the system save dialog, so the user picks
+  the place, and the next export opens in the same folder. Organisation travels
+  too, as one comment line after the title:
+  `<!-- stauri: tags=work, ideas; color=blue -->`. A note containing a line of
+  exactly `---` splits the export at that point; nothing else does.
 * **Import.** Reads the same layout back: one note per `---`, the first line is
   the title (the `#` of a Markdown heading is dropped), the rest is the Markdown
   body. Every import creates new notes; it never edits existing ones.
